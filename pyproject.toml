@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlocr"
+version = "0.1.0"
+description = "Multilingual OCR with per-region script routing (Arabic + Latin)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Abdalrhman Qasim" }]
+keywords = ["ocr", "arabic", "tesseract", "easyocr", "multilingual", "mena"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: Arabic",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+ocr = ["pytesseract>=0.3.10", "easyocr>=1.7.0"]
+ui = ["streamlit>=1.30"]
+all = ["mlocr[ocr,ui]"]
+
+[project.urls]
+Homepage = "https://github.com/Abd-alrhman1/multilingual-ocr-toolkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
