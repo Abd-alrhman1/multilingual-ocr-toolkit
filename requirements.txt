@@ -1,5 +1,8 @@
 numpy>=1.24
 pillow>=10.0
 pytesseract>=0.3.10
+# python-bidi 0.6+ requires Rust toolchain on Windows; pin to last
+# pure-Python release that exposes get_display at the top level.
+python-bidi>=0.4.2,<0.6
 easyocr>=1.7.0
 streamlit>=1.30

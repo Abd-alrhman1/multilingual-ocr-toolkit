@@ -87,7 +87,13 @@ class TesseractEngine(OCREngine):
 
     def _ensure_loaded(self):
         if self._pytesseract is None:
+            import os
             import pytesseract  # noqa: WPS433
+            # On Windows, pytesseract often can't find tesseract.exe even
+            # when it's installed. Tell it explicitly if the default path exists.
+            default_win_path = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+            if os.name == "nt" and os.path.exists(default_win_path):
+                pytesseract.pytesseract.tesseract_cmd = default_win_path
             # smoke-test that the binary is installed
             pytesseract.get_tesseract_version()
             self._pytesseract = pytesseract
